@@ -31,19 +31,21 @@ jobs:
           build-tools-version: "34.0.0"
           accept-android-sdk-licenses: true
 
-      - name: Prepare www folder with index.html
+      - name: Prepare www folder
         run: |
           mkdir -p www
           cp index.html www/index.html
 
-      - name: Install dependencies and add Android platform
+      - name: Install dependencies and initialize Capacitor Android
         run: |
           npm install
-          npx cap add android --no-interactive
+          npm install --no-save @capacitor/android@6.0.0
+          npx cap add android
 
       - name: Build Debug APK
         run: |
           cd android
+          chmod +x gradlew
           ./gradlew assembleDebug
 
       - name: Upload APK artifact
